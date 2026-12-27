@@ -1,44 +1,21 @@
 @import "tailwindcss";
-@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
-  --color-ring: var(--ring);
-  --font-display: "Syne", ui-sans-serif, system-ui, sans-serif;
-  --font-poster: "Anton", Impact, ui-sans-serif, sans-serif;
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Space Mono", ui-monospace, monospace;
+  --font-serif-editorial: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans-clean: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
 :root {
-  --radius: 0.5rem;
-  --background: #f3f1ec;
-  --foreground: #111110;
-  --card: #faf9f6;
-  --card-foreground: #111110;
-  --muted: #e6e2d9;
-  --muted-foreground: #66615a;
-  --border: rgba(17, 17, 16, 0.1);
-  --ring: rgba(17, 17, 16, 0.3);
-  --jaguar-amber: #b88238;
-}
-
-.dark {
-  --background: #121110;
-  --foreground: #f4f2ec;
-  --card: #1b1917;
-  --card-foreground: #f4f2ec;
-  --muted: #25221f;
-  --muted-foreground: #a59f94;
-  --border: rgba(244, 242, 236, 0.12);
-  --ring: rgba(244, 242, 236, 0.3);
-  --jaguar-amber: #c9964c;
+  --background: #e9e4dc;
+  --foreground: #141413;
+  --muted: #dcd6cb;
+  --muted-foreground: #5f5951;
+  --border: rgba(20, 20, 19, 0.14);
 }
 
 html {
@@ -48,26 +25,12 @@ html {
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans);
+  font-family: var(--font-sans-clean);
   overflow-x: clip;
 }
 
-.font-display {
-  font-family: var(--font-display);
-}
-
-.font-poster {
-  font-family: var(--font-poster);
-}
-
-.poster-outline {
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgba(17, 17, 16, 0.24);
-}
-
-.dark .poster-outline {
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgba(244, 242, 236, 0.24);
+.font-editorial {
+  font-family: var(--font-serif-editorial);
 }
 
 .nav-link-underline {
@@ -80,11 +43,11 @@ body {
   left: 0;
   right: 0;
   bottom: -4px;
-  height: 1.5px;
+  height: 1px;
   background-color: currentColor;
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform 200ms ease;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .nav-link-underline:hover::after,
@@ -92,7 +55,50 @@ body {
   transform: scaleX(1);
 }
 
-.vault-card {
-  content-visibility: auto;
-  contain-intrinsic-size: 300px 380px;
+.btn-luxury-wipe {
+  position: relative;
+  overflow: hidden;
+  background-color: #141413;
+  color: #f4f1ea;
+  border: 1px solid #141413;
+  transition: color 360ms cubic-bezier(0.22, 1, 0.36, 1), border-color 360ms ease;
+}
+
+.btn-luxury-wipe::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: #f4f1ea;
+  transform: translateY(102%);
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
+}
+
+.btn-luxury-wipe:hover::before,
+.btn-luxury-wipe:focus-visible::before {
+  transform: translateY(0%);
+}
+
+.btn-luxury-wipe:hover,
+.btn-luxury-wipe:focus-visible {
+  color: #141413;
+}
+
+@keyframes cdSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.cd-spin {
+  animation: cdSpin 4.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cd-spin {
+    animation: none !important;
+  }
 }
