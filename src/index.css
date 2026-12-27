@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --color-background: var(--background);
@@ -9,29 +10,35 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
   --color-ring: var(--ring);
+  --font-display: "Syne", ui-sans-serif, system-ui, sans-serif;
+  --font-poster: "Anton", Impact, ui-sans-serif, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(100% 0 0);
-  --foreground: oklch(14.5% 0 0);
-  --card: oklch(100% 0 0);
-  --card-foreground: oklch(14.5% 0 0);
-  --muted: oklch(97% 0 0);
-  --muted-foreground: oklch(55.6% 0 0);
-  --border: oklch(92.2% 0 0);
-  --ring: oklch(70.8% 0 0);
+  --radius: 0.5rem;
+  --background: #f3f1ec;
+  --foreground: #111110;
+  --card: #faf9f6;
+  --card-foreground: #111110;
+  --muted: #e6e2d9;
+  --muted-foreground: #66615a;
+  --border: rgba(17, 17, 16, 0.1);
+  --ring: rgba(17, 17, 16, 0.3);
+  --jaguar-amber: #b88238;
 }
 
 .dark {
-  --background: oklch(14.5% 0 0);
-  --foreground: oklch(98.5% 0 0);
-  --card: oklch(20.5% 0 0);
-  --card-foreground: oklch(98.5% 0 0);
-  --muted: oklch(26.9% 0 0);
-  --muted-foreground: oklch(70.8% 0 0);
-  --border: oklch(100% 0 0 / 10%);
-  --ring: oklch(55.6% 0 0);
+  --background: #121110;
+  --foreground: #f4f2ec;
+  --card: #1b1917;
+  --card-foreground: #f4f2ec;
+  --muted: #25221f;
+  --muted-foreground: #a59f94;
+  --border: rgba(244, 242, 236, 0.12);
+  --ring: rgba(244, 242, 236, 0.3);
+  --jaguar-amber: #c9964c;
 }
 
 html {
@@ -41,23 +48,48 @@ html {
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  overflow-x: hidden;
+  font-family: var(--font-sans);
+  overflow-x: clip;
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(2px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.font-display {
+  font-family: var(--font-display);
 }
 
-.animate-in.fade-in {
-  animation: fadeIn 300ms ease both;
+.font-poster {
+  font-family: var(--font-poster);
+}
+
+.poster-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(17, 17, 16, 0.24);
+}
+
+.dark .poster-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(244, 242, 236, 0.24);
+}
+
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1.5px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 200ms ease;
+}
+
+.nav-link-underline:hover::after,
+.nav-link-underline:focus-visible::after {
+  transform: scaleX(1);
 }
 
 .vault-card {

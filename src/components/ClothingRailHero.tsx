@@ -364,7 +364,9 @@ function DetailDialog({
   onReserve?: (item: RailGarmentItem) => void;
 }) {
   const backdropRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const [side, setSide] = useState<'front' | 'back'>('front');
@@ -729,7 +731,9 @@ export function ClothingRailHero({
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const count = items.length;
 
+  const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
   const btnRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const swingRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const turnRefs = useRef<(HTMLSpanElement | null)[]>([]);
@@ -1086,11 +1090,27 @@ export function ClothingRailHero({
 
   const wavedRef = useRef(false);
   useEffect(() => {
-    if (!size.width || wavedRef.current || reduced) return;
+    const sec = sectionRef.current;
+    if (!sec) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setInView(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+    io.observe(sec);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!size.width || !inView || wavedRef.current || reduced) return;
     wavedRef.current = true;
-    const timers = items.map((_, i) => window.setTimeout(() => impulse(i, 46 - i * 2.5), 120 + i * 55));
+    const timers = items.map((_, i) => window.setTimeout(() => impulse(i, 46 - i * 2.5), 140 + i * 55));
     return () => timers.forEach((t) => window.clearTimeout(t));
-  }, [size.width, reduced, items, impulse]);
+  }, [size.width, inView, reduced, items, impulse]);
 
   useEffect(() => {
     return () => {
@@ -1329,6 +1349,7 @@ export function ClothingRailHero({
   return (
     <section
       {...rest}
+      ref={sectionRef}
       data-slot="clothing-rail-hero"
       data-mode={size.carousel ? 'carousel' : 'rail'}
       data-active={active ?? ''}
@@ -1343,12 +1364,16 @@ export function ClothingRailHero({
         className="pointer-events-none absolute inset-0 -z-10"
         style={{
           background:
-            'radial-gradient(120% 70% at 18% 0%, color-mix(in oklab, var(--color-foreground) 7%, transparent), transparent 62%), linear-gradient(to bottom, transparent 55%, color-mix(in oklab, var(--color-foreground) 5%, transparent))',
+            'radial-gradient(90% 60% at 50% 45%, color-mix(in oklab, var(--color-foreground) 4%, transparent), transparent 72%)',
         }}
       />
 
       {(eyebrow || heading) && (
-        <header className="relative z-10 flex flex-col items-center gap-2 px-6 pt-8 text-center">
+        <header
+          className={`relative z-10 flex flex-col items-center gap-2 px-6 pt-8 text-center transition-all duration-700 ease-out motion-reduce:transition-none ${
+            inView || reduced ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'
+          }`}
+        >
           {eyebrow && (
             <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-muted-foreground">
               {eyebrow}

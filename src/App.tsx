@@ -1,25 +1,55 @@
 import { useEffect, useState } from 'react';
-import { Moon, Sun } from 'lucide-react';
+import { Menu, Moon, Search, ShoppingBag, Sun, X } from 'lucide-react';
 import { INITIAL_GARMENTS, RAIL_ITEMS, type GarmentItem } from './data/garments';
 import { howlxAudio } from './audio/howlxAudio';
+import { EditorialHero } from './components/EditorialHero';
 import { ClothingRailHero, type RailGarmentItem } from './components/ClothingRailHero';
+import { JaguarBackdrop } from './components/JaguarBackdrop';
 import { AudioConsole } from './components/AudioConsole';
 import { ArchiveGrid } from './components/ArchiveGrid';
 import { StudioVault } from './components/StudioVault';
 import { GarmentModal } from './components/GarmentModal';
 import { LogoStudioModal } from './components/LogoStudioModal';
 
+const CHARCOAL_SECTION_VARS = {
+  '--background': '#211e1b',
+  '--color-background': '#211e1b',
+  '--foreground': '#f4f0e8',
+  '--color-foreground': '#f4f0e8',
+  '--card': '#2b2723',
+  '--color-card': '#2b2723',
+  '--card-foreground': '#f4f0e8',
+  '--color-card-foreground': '#f4f0e8',
+  '--muted': '#332e29',
+  '--color-muted': '#332e29',
+  '--muted-foreground': '#b8afa2',
+  '--color-muted-foreground': '#b8afa2',
+  '--border': 'rgba(201, 150, 76, 0.2)',
+  '--color-border': 'rgba(201, 150, 76, 0.2)',
+  '--ring': 'rgba(201, 150, 76, 0.4)',
+  '--color-ring': 'rgba(201, 150, 76, 0.4)',
+} as React.CSSProperties;
+
 export function App() {
   const [selectedGarment, setSelectedGarment] = useState<GarmentItem | null>(null);
   const [logoModalOpen, setLogoModalOpen] = useState(false);
   const [darkMode, setDarkMode] = useState(false);
+  const [scrollY, setScrollY] = useState(0);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Sync theme class on root <html>
   useEffect(() => {
     document.documentElement.classList.toggle('dark', darkMode);
   }, [darkMode]);
 
-  // Seamlessly ignite Web Audio runway soundscape on first user gesture anywhere
+  useEffect(() => {
+    const onScroll = () => setScrollY(window.scrollY);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // Ignite Web Audio runway soundscape on first user gesture anywhere
   useEffect(() => {
     let unlocked = false;
     const unlock = () => {
@@ -42,88 +72,272 @@ export function App() {
     setSelectedGarment(match);
   };
 
+  const handleInspectLook01 = () => {
+    const look01 = INITIAL_GARMENTS.find((g) => g.id === 'hx-01') ?? INITIAL_GARMENTS[0];
+    setSelectedGarment(look01);
+  };
+
+  const scrollToSection = (id: string) => {
+    setMobileMenuOpen(false);
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
     <div className="min-h-screen bg-background text-foreground">
-      {/* Minimal Studio Top Strip */}
-      <header className="relative z-30 flex items-center justify-between px-6 pt-5 max-w-7xl mx-auto">
-        <button
-          type="button"
-          onClick={() => setLogoModalOpen(true)}
-          className="flex items-center gap-2.5 group cursor-pointer"
-          title="Open HOWLX Logo Studio"
-        >
-          <img
-            src="/assets/howlx-logo.webp"
-            alt="HOWLX"
-            className="h-7 sm:h-8 w-auto object-contain transition-transform group-hover:scale-105"
-          />
-        </button>
-
-        <nav className="flex items-center gap-4 sm:gap-6 text-xs font-medium text-muted-foreground">
-          <a href="#archive" className="hover:text-foreground transition-colors">
-            1/1 Archive
-          </a>
-          <a href="#studio-vault" className="hover:text-foreground transition-colors">
-            Upload Vault
-          </a>
+      {/* Static Consistent Top Navigation (Same Color & Surface Always) */}
+      <header className="fixed top-0 inset-x-0 z-40 bg-background border-b border-border">
+        <div className="flex items-center justify-between px-6 sm:px-10 lg:px-14 h-16 max-w-[1440px] mx-auto">
           <button
+            id="howlx-header-logo"
             type="button"
             onClick={() => setLogoModalOpen(true)}
-            className="hidden sm:inline-block hover:text-foreground transition-colors cursor-pointer"
+            className="flex items-center gap-2 hover:opacity-85 transition-opacity cursor-pointer"
+            title="Open HOWLX Logo Studio"
           >
-            Logo Studio
+            <img
+              src="/assets/howlx-logo.webp"
+              alt="HOWLX"
+              className="h-7 sm:h-9 w-auto object-contain drop-shadow-[0_4px_12px_rgba(0,0,0,0.18)]"
+            />
           </button>
-          <button
-            type="button"
-            onClick={() => setDarkMode((d) => !d)}
-            className="w-8 h-8 rounded-full border border-border flex items-center justify-center hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
-            title={darkMode ? 'Switch to Gallery Light' : 'Switch to Studio Dark'}
-            aria-label="Toggle theme"
+
+          {/* Center Editorial Nav Links */}
+          <nav
+            id="howlx-header-nav"
+            className="hidden md:flex items-center gap-8 lg:gap-11 text-[11px] font-medium tracking-[0.22em] uppercase text-foreground/85"
           >
-            {darkMode ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
-          </button>
-        </nav>
+            <a
+              href="#clothing-rail"
+              className="nav-link-underline hover:text-foreground transition-colors"
+            >
+              SHOP
+            </a>
+            <a
+              href="#archive"
+              className="nav-link-underline hover:text-foreground transition-colors"
+            >
+              NEW ARRIVALS
+            </a>
+            <a
+              href="#clothing-rail"
+              className="nav-link-underline hover:text-foreground transition-colors"
+            >
+              LIMITED
+            </a>
+            <a
+              href="#studio-vault"
+              className="nav-link-underline hover:text-foreground transition-colors"
+            >
+              ABOUT
+            </a>
+          </nav>
+
+          {/* Right Minimal Icon Controls */}
+          <div className="flex items-center gap-4 sm:gap-5 text-foreground/85">
+            <button
+              type="button"
+              onClick={() => scrollToSection('archive')}
+              aria-label="Browse 1/1 Archive"
+              title="Browse 1/1 Archive"
+              className="hover:text-foreground transition-colors cursor-pointer"
+            >
+              <Search className="w-[17px] h-[17px] stroke-[1.5]" />
+            </button>
+
+            <button
+              type="button"
+              onClick={handleInspectLook01}
+              aria-label="Inspect reserved 1/1 piece"
+              title="Inspect Look 01 · 1/1"
+              className="relative hover:text-foreground transition-colors cursor-pointer"
+            >
+              <ShoppingBag className="w-[17px] h-[17px] stroke-[1.5]" />
+              <span className="absolute -top-1.5 -right-2 size-4 rounded-full bg-[#b88238] text-[#f4f0e8] text-[9px] font-semibold flex items-center justify-center leading-none">
+                1
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setDarkMode((d) => !d)}
+              className="hidden sm:flex items-center justify-center hover:text-foreground transition-colors cursor-pointer"
+              title={darkMode ? 'Switch to Ivory Studio' : 'Switch to Charcoal Studio'}
+              aria-label="Toggle theme"
+            >
+              {darkMode ? (
+                <Sun className="w-[16px] h-[16px] stroke-[1.5]" />
+              ) : (
+                <Moon className="w-[16px] h-[16px] stroke-[1.5]" />
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              className="flex items-center justify-center hover:text-foreground transition-colors cursor-pointer"
+              aria-label="Toggle menu"
+              aria-expanded={mobileMenuOpen}
+            >
+              {mobileMenuOpen ? (
+                <X className="w-[18px] h-[18px] stroke-[1.5]" />
+              ) : (
+                <Menu className="w-[18px] h-[18px] stroke-[1.5]" />
+              )}
+            </button>
+          </div>
+        </div>
+
+        {/* Clean Minimal Dropdown Drawer */}
+        {mobileMenuOpen && (
+          <div className="border-t border-border bg-background/95 backdrop-blur-xl px-6 sm:px-10 lg:px-16 py-5">
+            <div className="max-w-[1440px] mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-3 text-[11px] font-medium tracking-[0.2em] uppercase">
+              <button
+                type="button"
+                onClick={() => scrollToSection('clothing-rail')}
+                className="text-left py-2 border-b border-border/60 md:border-b-0 hover:opacity-70 cursor-pointer"
+              >
+                01 · The Rail (10 Pieces)
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollToSection('archive')}
+                className="text-left py-2 border-b border-border/60 md:border-b-0 hover:opacity-70 cursor-pointer"
+              >
+                02 · 1/1 Archive
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollToSection('studio-vault')}
+                className="text-left py-2 border-b border-border/60 md:border-b-0 hover:opacity-70 cursor-pointer"
+              >
+                03 · Atelier Vault
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setLogoModalOpen(true);
+                }}
+                className="text-left py-2 border-b border-border/60 md:border-b-0 hover:opacity-70 cursor-pointer"
+              >
+                04 · Logo Studio
+              </button>
+              <button
+                type="button"
+                onClick={() => setDarkMode((d) => !d)}
+                className="text-left py-2 hover:opacity-70 cursor-pointer"
+              >
+                Theme: {darkMode ? 'Charcoal' : 'Warm Ivory'}
+              </button>
+            </div>
+          </div>
+        )}
       </header>
 
-      {/* FIRST SCREEN: Exact Interactive Clothing Rail Hero */}
-      <div data-rail-demo="true" className="flex min-h-[calc(100svh-56px)] w-full items-center justify-center bg-background text-foreground">
+      {/* SECTION 1: Pure Centered Model Hero with Behind-Model Poster Lettering */}
+      <EditorialHero />
+
+      {/* SECTION 2: Muted Charcoal Editorial Reveal with Subtle Jaguar Jacquard Backdrop */}
+      <div
+        id="clothing-rail"
+        data-rail-demo="true"
+        style={CHARCOAL_SECTION_VARS}
+        className="dark relative overflow-hidden w-full bg-[#211e1b] text-[#f4f0e8]"
+      >
+        <JaguarBackdrop variant="charcoal" className="opacity-[0.075]" />
         <ClothingRailHero
           items={RAIL_ITEMS}
           hanger="wood"
-          eyebrow="HOWLX ATELIER · TEN 1/1 PIECES ON THE RAIL"
+          eyebrow="COLLECTION 01 · TEN 1/1 PIECES ON THE RAIL"
           heading="One-of-one celebrity couture, right on the rail."
           caption="Brush along the rail, slide a hanger, lift a piece to see the back."
           autoplay={true}
           onReserveItem={handleReserveFromRail}
+          className="!bg-transparent !text-[#f4f0e8] py-4 sm:py-6"
           action={
             <a
               href="#archive"
-              className="rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background shadow-sm outline-none transition-[transform,box-shadow] hover:-translate-y-px hover:shadow-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none"
+              className="rounded-none border border-[#c9964c]/70 bg-[#f4f0e8] px-6 py-3 text-[11px] font-medium tracking-[0.22em] uppercase text-[#141413] transition-colors hover:bg-transparent hover:text-[#f4f0e8]"
             >
-              Shop the edit
+              View Full Archive
             </a>
           }
         />
       </div>
 
-      {/* FULL 1/1 ARCHIVE CATALOG */}
-      <ArchiveGrid items={INITIAL_GARMENTS} onSelect={setSelectedGarment} />
+      {/* SECTION 3: Complete 1/1 Archive Catalog with Subtle Jaguar Texture */}
+      <div className="relative overflow-hidden">
+        <JaguarBackdrop variant="ivory" className="opacity-[0.04] dark:hidden" />
+        <JaguarBackdrop variant="charcoal" className="hidden dark:block opacity-[0.04]" />
+        <ArchiveGrid items={INITIAL_GARMENTS} onSelect={setSelectedGarment} />
+      </div>
 
-      {/* ZERO-HANG BULK PHOTO & VIDEO VAULT */}
+      {/* SECTION 4: Atelier Upload Vault */}
       <StudioVault />
 
-      {/* MINIMAL FOOTER */}
-      <footer className="border-t border-border py-10 px-6 text-center">
-        <div className="max-w-5xl mx-auto flex flex-col items-center gap-3">
-          <img src="/assets/howlx-logo.webp" alt="HOWLX" className="h-8 w-auto opacity-85" />
-          <p className="font-mono text-[11px] tracking-[0.22em] text-muted-foreground uppercase">
-            HOWLX ATELIER · CELEBRITY 1/1 COUTURE · NEVER REPRODUCED
-          </p>
+      {/* LUXURY EDITORIAL FOOTER MATCHING HOWLX LOGO */}
+      <footer className="relative overflow-hidden border-t border-border bg-card/60 pt-14 pb-20 px-6 sm:px-10 lg:px-16">
+        <JaguarBackdrop variant="ivory" className="opacity-[0.05] dark:hidden" />
+        <JaguarBackdrop variant="charcoal" className="hidden dark:block opacity-[0.06]" />
+        <div className="relative z-10 max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 items-start">
+          <div className="space-y-3">
+            <img
+              src="/assets/howlx-logo.webp"
+              alt="HOWLX"
+              className="h-10 w-auto object-contain drop-shadow-[0_4px_12px_rgba(0,0,0,0.16)]"
+            />
+            <p className="text-xs text-muted-foreground leading-relaxed max-w-xs">
+              One-of-one luxury streetwear and celebrity outerwear. Crafted once in studio and never reproduced.
+            </p>
+          </div>
+
+          <div className="space-y-2.5">
+            <div className="flex items-center gap-2 text-[10px] font-medium tracking-[0.24em] uppercase text-muted-foreground">
+              <span className="size-1.5 rounded-full bg-[#b88238]" />
+              <span>ATELIER DIRECTORY</span>
+            </div>
+            <div className="flex flex-wrap md:flex-col gap-x-6 gap-y-2 text-[11px] tracking-[0.16em] uppercase">
+              <a href="#clothing-rail" className="nav-link-underline w-fit hover:opacity-70">
+                Shop Collection
+              </a>
+              <a href="#archive" className="nav-link-underline w-fit hover:opacity-70">
+                1/1 Archive
+              </a>
+              <a href="#studio-vault" className="nav-link-underline w-fit hover:opacity-70">
+                Atelier Vault
+              </a>
+              <button
+                type="button"
+                onClick={() => setLogoModalOpen(true)}
+                className="nav-link-underline w-fit text-left uppercase hover:opacity-70 cursor-pointer"
+              >
+                Logo Studio
+              </button>
+            </div>
+          </div>
+
+          <div className="space-y-2 md:text-right">
+            <div className="text-[10px] font-medium tracking-[0.24em] uppercase text-muted-foreground">
+              PROVENANCE &amp; PULLS
+            </div>
+            <p className="text-xs text-muted-foreground">
+              Every piece ships with a signed 1/1 ownership dossier and studio provenance seal.
+            </p>
+            <p className="text-[10px] tracking-[0.22em] text-[#b88238] font-medium uppercase pt-2">
+              HOWLX ATELIER · COLLECTION 01 · 1/1
+            </p>
+          </div>
         </div>
       </footer>
 
-      {/* Floating Minimal Audio Console */}
-      <AudioConsole />
+      {/* Minimal Audio Console (appears softly after scrolling past the hero) */}
+      <div
+        className={`transition-opacity duration-500 ${
+          scrollY > 140 ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        }`}
+      >
+        <AudioConsole />
+      </div>
 
       {/* Modals */}
       <GarmentModal item={selectedGarment} onClose={() => setSelectedGarment(null)} />

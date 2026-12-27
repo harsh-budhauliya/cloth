@@ -32,7 +32,7 @@ export function ArchiveGrid({ items, onSelect }: ArchiveGridProps) {
           </h2>
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="flex items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:overflow-visible">
           {CATEGORIES.map((cat) => (
             <button
               key={cat}
@@ -41,7 +41,7 @@ export function ArchiveGrid({ items, onSelect }: ArchiveGridProps) {
                 setCategory(cat);
                 setVisibleCount(8);
               }}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-colors cursor-pointer ${
+              className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-colors cursor-pointer ${
                 category === cat
                   ? 'bg-foreground text-background'
                   : 'border border-border text-muted-foreground hover:text-foreground'
