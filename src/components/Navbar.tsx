@@ -215,7 +215,7 @@ export function Navbar() {
           >
             <img
               src="/assets/howlx-logo.webp"
-              alt="HOWLX"
+              alt="HAWLX"
               className={`h-7 sm:h-8 w-auto object-contain transition-[filter] duration-300 ${
                 !forceLightBar && darkBehind.logo
                   ? 'brightness-110 contrast-110 drop-shadow-[0_0_8px_rgba(244,241,234,0.85)]'

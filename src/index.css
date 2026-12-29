@@ -97,8 +97,96 @@ body {
   animation: cdSpin 4.5s linear infinite;
 }
 
+@keyframes marqueeDrift {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-drift {
+  animation: marqueeDrift 34s linear infinite;
+  will-change: transform;
+}
+
+@keyframes pinPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.95);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.95);
+    opacity: 0;
+  }
+}
+
+.animate-pin-pulse {
+  animation: pinPulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6.5s ease-in-out infinite;
+}
+
+@keyframes shimmerGlint {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.65;
+  }
+  55% {
+    transform: translateX(160%) skewX(-22deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(160%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.animate-shimmer-glint {
+  animation: shimmerGlint 5.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-modal-enter {
+  animation: modalEnter 360ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .cd-spin {
+  .cd-spin,
+  .animate-marquee-drift,
+  .animate-pin-pulse,
+  .animate-float-slow,
+  .animate-shimmer-glint,
+  .animate-modal-enter {
     animation: none !important;
   }
 }

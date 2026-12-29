@@ -65,6 +65,7 @@ const FRAG_SRC = `
 export function LogoWindCanvas({ src, alt, className = '' }: LogoWindCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [glActive, setGlActive] = useState(false);
+  const [aspectRatio, setAspectRatio] = useState('2000 / 680');
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -150,6 +151,9 @@ export function LogoWindCanvas({ src, alt, className = '' }: LogoWindCanvasProps
     img.src = src;
     img.onload = () => {
       if (disposed) return;
+      if (img.naturalWidth && img.naturalHeight) {
+        setAspectRatio(`${img.naturalWidth} / ${img.naturalHeight}`);
+      }
       gl.bindTexture(gl.TEXTURE_2D, tex);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
       setGlActive(true);
@@ -183,7 +187,7 @@ export function LogoWindCanvas({ src, alt, className = '' }: LogoWindCanvasProps
   }, [src]);
 
   return (
-    <div className={`relative aspect-[1400/477] ${className}`}>
+    <div className={`relative ${className}`} style={{ aspectRatio }}>
       {/* Fallback / initial paint static image (hidden seamlessly once WebGL cloth shader activates) */}
       <img
         src={src}

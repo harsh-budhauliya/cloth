@@ -3,7 +3,7 @@ import { ClothWindCanvas } from './ClothWindCanvas';
 import { LogoWindCanvas } from './LogoWindCanvas';
 import { SpinningCdPlayer } from './SpinningCdPlayer';
 
-const SLIDES = ['01', '02', '03'] as const;
+const SLIDES = ['01', '02'] as const;
 
 export function HeroSection() {
   const [activeSlide, setActiveSlide] = useState(0);
@@ -11,7 +11,7 @@ export function HeroSection() {
   return (
     <section
       id="top"
-      aria-label="HOWLX Hero"
+      aria-label="HAWLX Hero"
       className="relative w-full h-[100svh] min-h-[540px] overflow-hidden isolate bg-[#e9e4dc] text-[#141413] pt-16"
     >
       {/* Studio Flowing Black Linen & Basalt Stone Pedestal Backdrop (Full-bleed behind transparent navbar) */}
@@ -31,7 +31,7 @@ export function HeroSection() {
         <ClothWindCanvas src="/assets/hero/hero-fabric-stage.webp" />
       </div>
 
-      {/* PURE CENTERED FABRIC-WAVE EMBLEM + BOTTOM-LEFT CD + PEDESTAL COUNTER */}
+      {/* PURE CENTERED FABRIC-WAVE EMBLEM + BOTTOM-RIGHT CD + PEDESTAL COUNTER */}
       <div className="relative z-10 mx-auto max-w-[1440px] h-full px-6 sm:px-10 lg:px-14 flex flex-col items-center justify-center">
         <div className="flex flex-col items-center -mt-[38px] sm:-mt-[54px] lg:-mt-[62px] pointer-events-none select-none">
           <div className="flex flex-col items-center mb-1.5">
@@ -43,7 +43,7 @@ export function HeroSection() {
 
           <LogoWindCanvas
             src="/assets/howlx-logo.png"
-            alt="HOWLX"
+            alt="HAWLX"
             className="w-[92vw] sm:w-[80vw] lg:w-[66vw] max-w-[960px] drop-shadow-[0_26px_42px_rgba(0,0,0,0.46)]"
           />
         </div>
@@ -57,7 +57,10 @@ export function HeroSection() {
         <div className="absolute bottom-4 sm:bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center justify-center gap-4 text-[10px] tracking-[0.24em] text-[#f4f1ea] drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
           <button
             type="button"
-            onClick={() => setActiveSlide((s) => (s - 1 + SLIDES.length) % SLIDES.length)}
+            onClick={() => {
+              setActiveSlide(0);
+              document.querySelector('#top')?.scrollIntoView({ behavior: 'smooth' });
+            }}
             className="tabular-nums opacity-95 hover:opacity-100 cursor-pointer"
           >
             {SLIDES[activeSlide]}
@@ -65,10 +68,13 @@ export function HeroSection() {
           <span className="w-12 sm:w-16 h-px bg-[#f4f1ea]/75" />
           <button
             type="button"
-            onClick={() => setActiveSlide((s) => (s + 1) % SLIDES.length)}
+            onClick={() => {
+              setActiveSlide(1);
+              document.querySelector('#about')?.scrollIntoView({ behavior: 'smooth' });
+            }}
             className="tabular-nums opacity-85 hover:opacity-100 cursor-pointer"
           >
-            03
+            02
           </button>
         </div>
       </div>
